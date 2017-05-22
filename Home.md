@@ -11,4 +11,4 @@ when branching off of develop, use the format GITHUB_USER-TICKET_NUMBER e.g. jsi
 + [three.js](https://threejs.org/) JS 3D graphics library that is an abstraction over WebGL
  
 # Design 
- The Design page contains information on the design of different aspects of the project.
+ The [Design](https://github.com/Jsimmons--dev/river-settler/wiki/Design) page contains information on the design of different aspects of the project.
