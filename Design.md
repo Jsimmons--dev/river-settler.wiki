@@ -3,6 +3,12 @@ The project uses the concept of a UI as a separate page that has it's own templa
 
 All of the setup and navigation between UIs is handled in public/js/ui/ui.js
 
+##Routing
+The ui.js file implements a basic routing system. The backbone of the system is a root HTMLElement that takes up 100% of the screen width and height. An HTMLElement is created for each UI and is appended to the root element and the height and width are set to 100% of the parent. All that is done by the router is a switching of the css property 'display'. The current UI has a display set to 'block' while all other UIs are set to 'none'. The changeUI method simply swaps the css display property on the current UI to 'none' and to 'block' for the new UI.
+
+###history
+There is a basic history system for the UI which is implemented as a stack of previous views. Using the navigate function in the ui.js file will change the UI and push the view that you were on to it's stack. The navigateBack function will pop the previous view off of the stack and swap the UI to that.
+
 
 ## UI
 A UI contains the template for a UI view as well as wires up and functionality exposed in the controller to elements in the template.
@@ -20,5 +26,7 @@ The code that forms the base of the UI/Controller system can be found in the fol
 
 ## Lifecycle system
 All Controllers can implement certain methods that will be called when their corresponding event is fired. A simple example being the OnVisit method that a controller can implement that is fired every time that controller's UI is navigated to.
+
+Currently, only the ui.js files communicates with the Lifecycle Manager and only OnLanding and OnVisit are implemented.
 
 The code that handles the Lifecycle system is in a class found at public/js/lifecycle/LifecycleManager.js
