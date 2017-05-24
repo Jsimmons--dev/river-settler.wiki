@@ -39,7 +39,7 @@ sample Controller
 import * as ui from "../ui/ui";
 import {Controller} from './Controller';
 
-export class StartController extends Controller {
+export class SimpleController extends Controller {
 
     constructor(){
         super();
@@ -64,7 +64,7 @@ sample UI
 ```js
 import {BaseUI} from './BaseUI';
 
-export class StartUI extends BaseUI{
+export class SimpleUI extends BaseUI{
     
     constructor(controller, uiRoot){
         super();
@@ -78,4 +78,31 @@ export class StartUI extends BaseUI{
         uiRoot.appendChild(optionsEle);
     }
 }
+```
+
++ add a string 'simple' to the routes array in views/routes.js
++ import your controller in the controllers/ControllerFactory file:
+```js
+import {SimpleController} from './SimpleController';
+```
+
++ instantiate your controller in controllers/ControllerFactory in the instanceMap as
+```js
+'simple': new SimpleController()
+```
+
++ import your UI in the ui/UiFactory.js file:
+```js 
+import {SimpleUI} from './SimpleUI';
+```
++ add your UI name to the uiMap:
+```js 
+'simple': SimpleUI
+```
+
+now you could navigate to your new UI by changing where the options button leads to in the StartController.
+```js
+        this.swapToOptionsView = () => {
+            ui.navigate('simple');
+        };
 ```
